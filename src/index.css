@@ -1,0 +1,246 @@
+@import "tailwindcss";
+@import "@fontsource-variable/nunito";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Kid-facing theme. Deliberately higher chroma and larger radii than the shadcn
+  default: the target user is 9 and plays on a tablet held at arm's length.
+  Semantic pairs (correct/wrong/combo) are tokens rather than raw utilities so
+  the game never hardcodes a colour it might need to theme later.
+*/
+:root {
+  --radius: 1.5rem;
+
+  /*
+    Pastel, and contrast-checked rather than eyeballed.
+    Soft surfaces do the work of looking friendly; anything that carries text
+    stays dark enough to read. A washed-out label on a washed-out card is not
+    gentle, it is unreadable — and the reader here is nine.
+  */
+  --background: oklch(0.985 0.012 310);
+  --foreground: oklch(0.3 0.045 300);
+
+  --card: oklch(0.995 0.005 320);
+  --card-foreground: oklch(0.3 0.045 300);
+  --popover: oklch(0.995 0.005 320);
+  --popover-foreground: oklch(0.3 0.045 300);
+
+  /* White on this is 5.4:1 — pastel surfaces, a readable button. */
+  --primary: oklch(0.53 0.15 295);
+  --primary-foreground: oklch(0.99 0.005 300);
+  --secondary: oklch(0.95 0.04 195);
+  --secondary-foreground: oklch(0.38 0.07 220);
+
+  --muted: oklch(0.965 0.018 310);
+  --muted-foreground: oklch(0.52 0.035 300);
+  --accent: oklch(0.94 0.05 25);
+  --accent-foreground: oklch(0.36 0.08 30);
+
+  --destructive: oklch(0.58 0.19 22);
+  --destructive-foreground: oklch(0.99 0.01 20);
+
+  --border: oklch(0.91 0.022 305);
+  --input: oklch(0.91 0.022 305);
+  --ring: oklch(0.7 0.12 295);
+
+  /*
+    Game semantics. These are read as text as well as painted as fills — the
+    quiz shows "correct" in words and colour both — so they are the readable
+    version of each hue, and the pastel version is the same token at low alpha.
+  */
+  --correct: oklch(0.5 0.13 155);
+  --correct-foreground: oklch(0.99 0.01 150);
+  --wrong: oklch(0.52 0.18 22);
+  --wrong-foreground: oklch(0.99 0.01 20);
+  --combo: oklch(0.52 0.12 65);
+  --combo-foreground: oklch(0.99 0.01 60);
+
+  /* One hue per topic, soft enough to carry dark text. */
+  --topic-ou: oklch(0.87 0.08 240);
+  --topic-rzz: oklch(0.87 0.08 140);
+  --topic-chh: oklch(0.87 0.08 300);
+  --topic-ae: oklch(0.87 0.08 350);
+  --topic-nie: oklch(0.87 0.08 85);
+  --topic-caps: oklch(0.87 0.08 195);
+  --topic-pos: oklch(0.87 0.08 40);
+}
+
+.dark {
+  /*
+    Not black. A dark theme for a bedtime reader is a dim room, not a void —
+    and pure black with light text is where halation makes letters smear for
+    exactly the children this app is for.
+  */
+  --background: oklch(0.23 0.025 300);
+  --foreground: oklch(0.95 0.012 310);
+
+  --card: oklch(0.27 0.03 300);
+  --card-foreground: oklch(0.95 0.012 310);
+  --popover: oklch(0.27 0.03 300);
+  --popover-foreground: oklch(0.95 0.012 310);
+
+  --primary: oklch(0.76 0.12 297);
+  --primary-foreground: oklch(0.22 0.04 300);
+  --secondary: oklch(0.33 0.04 220);
+  --secondary-foreground: oklch(0.93 0.02 220);
+
+  --muted: oklch(0.31 0.025 300);
+  --muted-foreground: oklch(0.74 0.02 305);
+  --accent: oklch(0.34 0.045 25);
+  --accent-foreground: oklch(0.94 0.02 30);
+
+  --destructive: oklch(0.6 0.2 22);
+  --destructive-foreground: oklch(0.98 0.01 20);
+
+  --border: oklch(0.36 0.03 300);
+  --input: oklch(0.36 0.03 300);
+  --ring: oklch(0.7 0.13 297);
+
+  --correct: oklch(0.75 0.14 155);
+  --correct-foreground: oklch(0.2 0.03 155);
+  --wrong: oklch(0.72 0.16 22);
+  --wrong-foreground: oklch(0.2 0.03 22);
+  --combo: oklch(0.82 0.13 75);
+  --combo-foreground: oklch(0.22 0.05 60);
+
+  /* The same hues, dimmed to sit under light text. */
+  --topic-ou: oklch(0.42 0.07 240);
+  --topic-rzz: oklch(0.42 0.07 140);
+  --topic-chh: oklch(0.42 0.07 300);
+  --topic-ae: oklch(0.42 0.07 350);
+  --topic-nie: oklch(0.42 0.07 85);
+  --topic-caps: oklch(0.42 0.07 195);
+  --topic-pos: oklch(0.42 0.07 40);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-correct: var(--correct);
+  --color-correct-foreground: var(--correct-foreground);
+  --color-wrong: var(--wrong);
+  --color-wrong-foreground: var(--wrong-foreground);
+  --color-combo: var(--combo);
+  --color-combo-foreground: var(--combo-foreground);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  --font-display: "Nunito Variable", system-ui, sans-serif;
+  --font-sans: "Nunito Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    /* Stops double-tap zoom fighting the answer buttons on tablets. */
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Safe areas so the buttons clear the home indicator. */
+    padding-bottom: env(safe-area-inset-bottom);
+    overscroll-behavior: none;
+  }
+
+  /* A child drags and long-presses everything. Don't let that select text
+     or pop the iOS callout mid-question. */
+  button,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Respect the OS setting. Everything animated must still be usable at 0s. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Feedback a child must not miss. Transform and opacity only, for a slow GPU. */
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+@utility animate-pop {
+  animation: pop 0.25s ease-out both;
+}
+
+@utility animate-rise {
+  animation: rise 0.2s ease-out both;
+}
+
+@utility animate-shake {
+  animation: shake 0.15s ease-in-out 2;
+}
+
+/* A weak tablet: blurred shadows are the most expensive thing on the screen. */
+.lite * {
+  box-shadow: none !important;
+}
