@@ -90,4 +90,4 @@ Where files cannot be saved or opened, the parent area can copy and paste the pr
 
 ## Deploy
 
-It is a static site. On Vercel, import the repository and keep the defaults: `vercel.json` has the security headers, the caching and the fallback for routes.
+It is a static site on Vercel at https://polish-trening.vercel.app; a push to `main` deploys it. To host your own copy, import the repository and keep the defaults: `vercel.json` has the security headers, the caching and the fallback for routes.
