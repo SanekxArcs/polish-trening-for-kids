@@ -34,8 +34,10 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // The recorded words are close to the default limit of 2 MB.
+        maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         // Everything is precached: one visit online, and the app is whole.
-        globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,woff2,bin}"],
         // Nunito also ships Vietnamese and old Cyrillic, which nothing here uses.
         globIgnores: ["**/*vietnamese*", "**/*cyrillic-ext*"],
       },

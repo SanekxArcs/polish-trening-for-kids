@@ -13,7 +13,7 @@ export function ListenView({
   onAnswer,
   onSkip,
 }: AnswerProps<ListenQuestion> & {
-  speak: ((word: string) => void) | null;
+  speak: (word: string) => void;
   onSkip: () => void;
 }) {
   const { answer, tiles, length } = question;
@@ -23,18 +23,13 @@ export function ListenView({
   const built = used.map((index) => tiles[index]).join("");
 
   useEffect(() => {
-    speak?.(answer);
+    speak(answer);
   }, [speak, answer]);
 
   return (
     <div className="flex flex-col items-center">
       <Prompt>Posłuchaj i ułóż wyraz z liter</Prompt>
-      <Button
-        size="lg"
-        className="h-20 rounded-full px-8 text-lg"
-        disabled={!speak}
-        onClick={() => speak?.(answer)}
-      >
+      <Button size="lg" className="h-20 rounded-full px-8 text-lg" onClick={() => speak(answer)}>
         <Volume2 className="size-8" />
         {kid.hear}
       </Button>

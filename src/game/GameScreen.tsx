@@ -29,7 +29,7 @@ interface Feedback extends Judged {
 export interface GameScreenProps {
   setup: RoundSetup;
   pointsBefore: number;
-  speak: ((word: string) => void) | null;
+  speak: (word: string) => void;
   sound: boolean;
   ukHints: boolean;
   onAgain: () => void;

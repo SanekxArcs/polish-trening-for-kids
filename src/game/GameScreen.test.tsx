@@ -117,6 +117,6 @@ describe("GameScreen", () => {
   });
 
   it("offers every kind for the whole content", () => {
-    expect(availableKinds(ITEMS, true)).toHaveLength(4);
+    expect(availableKinds(ITEMS)).toHaveLength(4);
   });
 });

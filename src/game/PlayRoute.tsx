@@ -7,7 +7,7 @@ import { useSettings } from "@/data/settings";
 import { availableKinds, KINDS } from "@/engine";
 import { poolFor } from "@/home/pool";
 import { kid } from "@/i18n/texts";
-import { useSpeaker } from "@/lib/useSpeaker";
+import { speakWord, stopVoice } from "@/lib/voice";
 import { GameScreen } from "./GameScreen.tsx";
 import type { RoundSetup } from "./useRound.ts";
 
@@ -23,28 +23,26 @@ const EMPTY: Overview = { points: 0, bestCombo: 0, stats: new Map(), correctByDa
 export function PlayRoute() {
   const [params] = useSearchParams();
   const settings = useSettings();
-  const speak = useSpeaker();
   /** Goes up with "once more", which is what makes a new round. */
   const [run, setRun] = useState(0);
   const [ready, setReady] = useState<Ready | null>(null);
 
   const topic = TOPIC_IDS.find((id) => id === params.get("topic")) ?? null;
   const wanted = KINDS.find((kind) => kind === params.get("kind"));
-  const canListen = speak !== null;
 
   useEffect(() => {
     let stale = false;
     const start = (known: Overview) => {
       if (stale) return;
       const pool = poolFor(settings, topic);
-      const kinds = availableKinds(pool, canListen);
+      const kinds = availableKinds(pool);
       const setup: RoundSetup = {
         pool,
         grade: settings.grade,
         kinds: wanted && kinds.includes(wanted) ? [wanted] : kinds,
         stats: known.stats,
       };
-      // A round in progress stays as it is, even if a voice turns up late.
+      // A round in progress stays as it is, even if the settings change.
       setReady((current) =>
         current?.run === run ? current : { run, setup, points: known.points },
       );
@@ -54,7 +52,9 @@ export function PlayRoute() {
     return () => {
       stale = true;
     };
-  }, [settings, topic, wanted, canListen, run]);
+  }, [settings, topic, wanted, run]);
+
+  useEffect(() => stopVoice, []);
 
   if (ready?.run !== run)
     return <p className="p-8 text-center text-muted-foreground">{kid.loading}</p>;
@@ -74,7 +74,7 @@ export function PlayRoute() {
       key={run}
       setup={ready.setup}
       pointsBefore={ready.points}
-      speak={speak}
+      speak={speakWord}
       sound={settings.sound}
       ukHints={settings.ukHints}
       onAgain={() => setRun((value) => value + 1)}

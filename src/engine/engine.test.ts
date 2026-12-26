@@ -95,11 +95,12 @@ describe("questions", () => {
     }
   });
 
-  it("offers listening only with a voice, and sorting only with two baskets", () => {
-    expect(availableKinds(ITEMS, true)).toEqual([...KINDS]);
-    expect(availableKinds(ITEMS, false)).not.toContain("listen");
+  it("offers listening only for recorded words, and sorting only with two baskets", () => {
+    expect(availableKinds(ITEMS)).toEqual([...KINDS]);
+    const silent = ITEMS.map((item) => ({ ...item, word: `${item.word}x` }));
+    expect(availableKinds(silent)).not.toContain("listen");
     const early = ITEMS.filter((item) => item.topic === "ae" && item.grade === 2);
-    expect(availableKinds(early, false)).toEqual(["gap", "choose"]);
+    expect(availableKinds(early)).not.toContain("sort");
   });
 });
 

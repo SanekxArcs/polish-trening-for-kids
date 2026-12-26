@@ -1,5 +1,8 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { GRADES, ITEMS, RULES, TOPICS, ruleById, topicById } from "./index.ts";
+import { VOICE } from "./voice-index.ts";
 
 const label = (item: (typeof ITEMS)[number]) => item.id;
 
@@ -74,5 +77,18 @@ describe("content", () => {
           const min = topic.id === "ae" && grade === 2 && group.id === "dwuznaki" ? 0 : 3;
           expect(count, `${topic.id} ${grade} ${group.id}`).toBeGreaterThanOrEqual(min);
         }
+  });
+
+  it("has a whole recording for every place in the index", () => {
+    const pack = readFileSync(join(import.meta.dirname, "../assets/words.bin"));
+    let end = 0;
+    for (const [word, [offset, length]] of Object.entries(VOICE)) {
+      expect(offset, word).toBe(end);
+      // Every MP3 frame starts with eleven set bits.
+      expect(pack.readUInt16BE(offset) & 0xffe0, word).toBe(0xffe0);
+      expect(length, word).toBeGreaterThan(1000);
+      end = offset + length;
+    }
+    expect(end).toBe(pack.length);
   });
 });

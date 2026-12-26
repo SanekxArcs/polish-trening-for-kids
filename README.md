@@ -57,10 +57,22 @@ pnpm check:words path/to/odm.txt
 
 It reports answers that are not words, wrong answers that are, and possible typos in sentences and notes.
 
+### Record new words
+
+The listening exercise plays recordings made in advance, so it needs no voice on the device. A new word without a recording still appears in every other exercise. To record it:
+
+```sh
+pip install piper-tts faster-whisper numpy   # plus ffmpeg on the PATH
+python scripts/generate-voice.py path/to/pl_PL-gosia-medium.onnx
+```
+
+The voice is a free download from [Piper voices](https://huggingface.co/rhasspy/piper-voices). The script makes several takes of each word and keeps only one that speech recognition understood. Words that never come out clearly are left without a recording.
+
 ## Sources
 
 - Rules follow the spelling in force since 1 January 2026, as published by the [Polish Language Council](https://rjp.pan.pl/). Older textbooks can differ, mostly on capital letters and on "nie" with adjectives and adverbs.
 - Word forms were checked against the [SJP.PL](https://sjp.pl/) dictionary (CC BY 4.0). The dictionary itself is not included.
+- The recordings are synthetic: [Piper](https://github.com/OHF-Voice/piper1-gpl) voice "gosia", trained on a CC0 dataset from a base model that used [Hi-Fi TTS](https://www.openslr.org/109/) (CC BY 4.0).
 - The words, sentences and notes were written for this app.
 
 ## Structure
@@ -74,7 +86,7 @@ It reports answers that are not words, wrong answers that are, and possible typo
 
 After every answer the app calls `window.KidMode?.answer(isCorrect)`, which a host app can provide. In an ordinary browser nothing happens.
 
-Two things depend on the WebView. The listening exercise needs a Polish voice in `speechSynthesis` and is hidden without one. Where files cannot be saved or opened, the parent area can copy and paste the progress as text instead.
+Where files cannot be saved or opened, the parent area can copy and paste the progress as text instead.
 
 ## Deploy
 

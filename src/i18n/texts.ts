@@ -96,8 +96,6 @@ const pl = {
   backupWarning: "Kopia z {date}, wyrazów: {words}. Zastąpi postępy na tym urządzeniu.",
   backupDone: "Postępy wczytane.",
   replace: "Zastąp",
-  noVoice:
-    "To urządzenie nie ma polskiego głosu, dlatego zadania ze słuchu są ukryte. W aplikacji Kid Mode głos nie działa nigdy.",
 };
 
 export type ParentKey = keyof typeof pl;
@@ -146,8 +144,6 @@ const uk: Record<ParentKey, string> = {
   backupWarning: "Копія від {date}, слів: {words}. Вона замінить прогрес на цьому пристрої.",
   backupDone: "Прогрес завантажено.",
   replace: "Замінити",
-  noVoice:
-    "На цьому пристрої немає польського голосу, тому завдання на слух приховані. У застосунку Kid Mode голос не працює ніколи.",
 };
 
 const PARENT = { pl, uk };

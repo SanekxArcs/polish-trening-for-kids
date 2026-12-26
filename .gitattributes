@@ -2,3 +2,4 @@
 # checkout. Without this, Git hands Windows a CRLF working copy and every
 # file fails the check nobody changed.
 * text=auto eol=lf
+*.bin binary

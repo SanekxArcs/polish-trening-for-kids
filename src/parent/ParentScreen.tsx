@@ -8,7 +8,6 @@ import { GRADES, TOPICS } from "@/content";
 import { db } from "@/data/db";
 import { saveSettings, useSettings } from "@/data/settings";
 import { useParentText } from "@/i18n/texts";
-import { useSpeaker } from "@/lib/useSpeaker";
 import { AccuracyCard } from "./AccuracyCard.tsx";
 import { BackupCard } from "./BackupCard.tsx";
 import { MissedCard } from "./MissedCard.tsx";
@@ -17,7 +16,6 @@ import { PinCard } from "./PinCard.tsx";
 export function ParentScreen() {
   const t = useParentText();
   const settings = useSettings();
-  const canListen = useSpeaker() !== null;
   const days = useLiveQuery(() => db.days.toArray(), []) ?? [];
   const words = useLiveQuery(() => db.words.toArray(), []) ?? [];
 
@@ -109,7 +107,6 @@ export function ParentScreen() {
                 onChange={(sound) => saveSettings({ sound })}
               />
             </div>
-            {!canListen && <p className="text-sm text-muted-foreground">{t("noVoice")}</p>}
           </CardContent>
         </Card>
 

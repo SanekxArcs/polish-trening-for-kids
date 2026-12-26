@@ -1,4 +1,11 @@
-import { topicById, type Grade, type Group, type Item, type TopicId } from "../content/index.ts";
+import {
+  hasVoice,
+  topicById,
+  type Grade,
+  type Group,
+  type Item,
+  type TopicId,
+} from "../content/index.ts";
 import { selectionWeight, type WordStat } from "./mastery.ts";
 import { pick, shuffle, type Rng } from "./rng.ts";
 
@@ -60,6 +67,17 @@ function lettersOf(item: Item): string[] {
   return [...before, answer, ...after];
 }
 
+/** Without a sentence to hear, a word with a homophone cannot be spelled. */
+export function canBeSpelledByEar(item: Item): boolean {
+  return (
+    item.topic !== "caps" &&
+    item.gap !== null &&
+    !item.context &&
+    !item.word.includes(" ") &&
+    lettersOf(item).length <= MAX_TILES
+  );
+}
+
 export function supports(item: Item, kind: Kind): boolean {
   switch (kind) {
     case "gap":
@@ -69,14 +87,7 @@ export function supports(item: Item, kind: Kind): boolean {
     case "sort":
       return item.group !== null;
     case "listen":
-      // Without a sentence to hear, a word with a homophone cannot be spelled.
-      return (
-        item.topic !== "caps" &&
-        item.gap !== null &&
-        !item.context &&
-        !item.word.includes(" ") &&
-        lettersOf(item).length <= MAX_TILES
-      );
+      return hasVoice(item.word) && canBeSpelledByEar(item);
   }
 }
 
@@ -90,9 +101,8 @@ function sortableTopics(pool: readonly Item[]): TopicId[] {
   return [...groups].filter(([, found]) => found.size >= 2).map(([topic]) => topic);
 }
 
-export function availableKinds(pool: readonly Item[], canListen: boolean): Kind[] {
+export function availableKinds(pool: readonly Item[]): Kind[] {
   return KINDS.filter((kind) => {
-    if (kind === "listen") return canListen && pool.some((item) => supports(item, kind));
     if (kind === "sort") return sortableTopics(pool).length > 0;
     return pool.some((item) => supports(item, kind));
   });

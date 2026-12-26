@@ -6,12 +6,12 @@
  * it, so a freshly loaded page is silent. Constructing on first play — which is
  * always inside a tap handler — and resuming defensively fixes both halves.
  *
- * No audio files: a few tones synthesised on the fly weigh nothing, work
+ * No audio files for the effects: a few tones synthesised on the fly weigh nothing, work
  * offline, and never need a loading state.
  */
 let ctx: AudioContext | null = null;
 
-function context(): AudioContext | null {
+export function audioContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
   if (!ctx) {
     const Ctor =
@@ -34,7 +34,7 @@ interface Tone {
 }
 
 function play(tones: readonly Tone[]): void {
-  const audio = context();
+  const audio = audioContext();
   if (!audio) return;
 
   for (const tone of tones) {

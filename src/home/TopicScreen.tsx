@@ -5,7 +5,6 @@ import { rulesFor, TOPIC_IDS, topicById } from "@/content";
 import { useSettings } from "@/data/settings";
 import { availableKinds, type Kind } from "@/engine";
 import { kid, KIND_LABELS } from "@/i18n/texts";
-import { useSpeaker } from "@/lib/useSpeaker";
 import { poolFor } from "./pool.ts";
 import { TopicBadge } from "./TopicBadge.tsx";
 
@@ -19,12 +18,11 @@ const KIND_ICONS: Record<Kind, typeof Ear> = {
 export function TopicScreen() {
   const { topicId } = useParams();
   const settings = useSettings();
-  const canListen = useSpeaker() !== null;
   const id = TOPIC_IDS.find((known) => known === topicId);
   if (!id || !settings.topics.includes(id)) return <Navigate to="/" replace />;
 
   const topic = topicById(id);
-  const kinds = availableKinds(poolFor(settings, id), canListen);
+  const kinds = availableKinds(poolFor(settings, id));
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col gap-5 p-4 sm:p-6">
